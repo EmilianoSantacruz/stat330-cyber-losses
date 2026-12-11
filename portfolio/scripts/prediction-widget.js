@@ -28,7 +28,7 @@
     result.innerHTML = '<p><strong>Predicted log loss:</strong> <span id="log-fit">' + number(value.fit) + '</span></p>' +
       '<p><strong>95% confidence interval:</strong> <span id="log-interval">' + number(value.lower) + ' to ' + number(value.upper) + '</span></p>' +
       '<p><strong>Predicted geometric mean loss:</strong> <span id="dollar-fit">' + money(value.dollars) + '</span> (' + money(value.dollarLower) + ' to ' + money(value.dollarUpper) + ')</p>' +
-      '<p><strong>Incidents in this type and size group:</strong> ' + value.count + '. Observed years: ' + row.year_min + '–' + row.year_max + '.</p>';
+      '<p><strong>Incidents in this type and size group:</strong> ' + value.count + '. Observed years: ' + row.year_min + ' to ' + row.year_max + '.</p>';
     const low = Math.floor(value.lower - 1), high = Math.ceil(value.upper + 1);
     const x = v => 45 + 510 * (v - low) / (high - low);
     const chart = document.getElementById('prediction-chart'); chart.hidden = false;
@@ -42,3 +42,4 @@
   [type, size, year].forEach(control => control.addEventListener('change', update));
   update();
 }());
+

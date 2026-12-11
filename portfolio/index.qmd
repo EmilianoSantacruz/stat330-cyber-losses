@@ -86,6 +86,8 @@ For a larger institution with a hacking or malware incident in 2013, predicted l
 #| label: interactive-predictions
 #| echo: false
 #| results: asis
+cat('~~~{=html}
+')
 cat('<div class="prediction-widget" role="group" aria-label="Interactive regression predictions">
 ')
 cat('<div class="prediction-controls"><label for="incident-type">Incident type</label><select id="incident-type"><option>Physical or error</option><option>Misuse or social</option><option selected>Hacking or malware</option></select>
@@ -102,7 +104,10 @@ cat('<noscript>This display needs JavaScript. The baseline table and discussion 
 ')
 cat('<script id="prediction-data" type="application/json">', readLines('results/prediction-grid.json', warn = FALSE), '</script>
 ', sep = '')
-cat('<script>', paste(readLines('scripts/prediction-widget.js', warn = FALSE), collapse = '\n'), '</script>
+cat('<script>', paste(readLines('scripts/prediction-widget.js', warn = FALSE, encoding = 'UTF-8'), collapse = '\n'), '</script>
+')
+cat('
+~~~
 ')
 ```
 
@@ -116,9 +121,22 @@ In this sample, type, size, and year give an uncertain description of reported l
 
 ## Data, code, and references
 
+```{r}
+#| label: full-analysis-code
+#| echo: false
+#| results: asis
+code <- paste(readLines("scripts/analysis.R", encoding = "UTF-8"), collapse = "\n")
+code <- gsub("&", "&amp;", code, fixed = TRUE)
+code <- gsub("<", "&lt;", code, fixed = TRUE)
+code <- gsub(">", "&gt;", code, fixed = TRUE)
+cat("~~~{=html}\n<details><summary>Analysis code</summary><pre><code>", code, "</code></pre></details>\n~~~\n", sep = "")
+```
+
+
 - [Project repository](https://github.com/EmilianoSantacruz/stat330-cyber-losses). The `data/` folder contains the input snapshot and institution-source mapping. Run `quarto render` from the project folder to rebuild both pages and the analysis.
 - Verizon RISK Team and VERIS contributors. [VCDB, fixed version f6f98c00f66ab35f5b49977a5852ce94a5bb31d1](https://github.com/vz-risk/VCDB/tree/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1). Adapted data: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Public institution names are included for validation; no customer or employee identifiers are included.
 - VERIS Framework: [victim size definitions](https://verisframework.org/victim-demo.html) and [impact fields](https://verisframework.org/impact.html).
-- Excluded budget: JPMorgan Chase, [2014 Annual Report, p. 142](https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/JPMC-AR2014-MDA.pdf). Excluded unrelated fine: HHS, [Cignet case](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/examples/cignet-health/index.html).
+- Excluded budget: JPMorgan Chase, [2014 Annual Report, p. 142](https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/JPMC-AR2014-MDA.pdf). Excluded unrelated fine: [Cignet source record](https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/2B6947F8-AFFA-41D2-9140-CC67CCC2FC9A.json).
 - Influence review: pinned VCDB records for [APEX Cary](https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/2EBB1ADC-0A84-4E7B-915C-7B794277CCC1.json) and [Lincoln Financial](https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/3E0E7CFE-24D7-4516-8090-3890298EB4A0.json).
 - R documentation: [linear models](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html), [influence measures](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/influence.measures.html), and [prediction intervals and confidence intervals](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html).
+

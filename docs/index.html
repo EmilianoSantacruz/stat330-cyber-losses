@@ -2596,6 +2596,8 @@ vertical-align: -.125em;
   <li><a href="#does-the-model-predict-better-than-a-simple-average" id="toc-does-the-model-predict-better-than-a-simple-average" class="nav-link" data-scroll-target="#does-the-model-predict-better-than-a-simple-average">Does the model predict better than a simple average?</a></li>
   <li><a href="#how-much-do-individual-incidents-matter" id="toc-how-much-do-individual-incidents-matter" class="nav-link" data-scroll-target="#how-much-do-individual-incidents-matter">How much do individual incidents matter?</a></li>
   <li><a href="#explore-the-model-and-its-uncertainty" id="toc-explore-the-model-and-its-uncertainty" class="nav-link" data-scroll-target="#explore-the-model-and-its-uncertainty">Explore the model and its uncertainty</a></li>
+  <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
+  <li><a href="#data-code-and-references" id="toc-data-code-and-references" class="nav-link" data-scroll-target="#data-code-and-references">Data, code, and references</a></li>
   </ul>
 </nav>
     </div>
@@ -2790,51 +2792,217 @@ Figure 1: Coefficient ratios with and without the two flagged incidents. Lines 
 <p>The influence results made a single prediction seem too easy to overread. Our AI-supported extension lets readers choose type, size, and year and see the fitted log loss with its 95% confidence interval. It also shows the number of incidents in that type-size group. It hides estimates for the empty group and warns when a year falls outside that group’s observed years. The feature communicates the same regression rather than adding another model.</p>
 <p>For a larger institution with a hacking or malware incident in 2013, predicted log loss is 14.348, with an interval from 11.292 to 17.404. The wide interval matters more than the single estimate. Exponentiated values are geometric mean losses, not arithmetic mean losses or individual forecasts. We checked all 90 grid rows against a separate matrix calculation and tested the display against saved R results. Details and the AI prompts are in the AI-use record.</p>
 <div class="prediction-widget" role="group" aria-label="Interactive regression predictions">
-<div class="prediction-controls">
-<label for="incident-type">Incident type</label><select id="incident-type"><option>Physical or error</option><option>Misuse or social</option><option selected>Hacking or malware</option></select> <label for="institution-size">Institution size</label><select id="institution-size"><option>Up to 1,000</option><option selected>Over 1,000</option></select> <label for="incident-year">Incident year</label><select id="incident-year"><option>2002</option><option>2003</option><option>2004</option><option>2005</option><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option selected>2013</option><option>2014</option><option>2015</option><option>2016</option></select>
-</div>
-<div id="prediction-result" aria-live="polite">
-
-</div>
-<p id="prediction-warning" role="status">
-</p>
-<svg id="prediction-chart" viewbox="0 0 600 105" role="img">
-<line x1="45" y1="65" x2="555" y2="65" stroke="#555"></line><line id="interval-line" y1="40" y2="40" stroke="#17618f" stroke-width="5"></line><circle id="estimate-dot" cy="40" r="7" fill="#b75218"></circle><text id="axis-min" x="45" y="84" text-anchor="middle"></text><text id="axis-max" x="555" y="84" text-anchor="middle"></text><text x="300" y="102" text-anchor="middle">Natural log loss (axis changes with selection)</text>
-</svg>
-<noscript>
-This display needs JavaScript. The baseline table and discussion above remain available.
-</noscript>
-</div>
+<div class="prediction-controls"><label for="incident-type">Incident type</label><select id="incident-type"><option>Physical or error</option><option>Misuse or social</option><option selected>Hacking or malware</option></select>
+<label for="institution-size">Institution size</label><select id="institution-size"><option>Up to 1,000</option><option selected>Over 1,000</option></select>
+<label for="incident-year">Incident year</label><select id="incident-year"><option>2002</option><option>2003</option><option>2004</option><option>2005</option><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option selected>2013</option><option>2014</option><option>2015</option><option>2016</option></select></div><div id="prediction-result" aria-live="polite"></div><p id="prediction-warning" role="status"></p>
+<svg id="prediction-chart" viewbox="0 0 600 105" role="img"><line x1="45" y1="65" x2="555" y2="65" stroke="#555"></line><line id="interval-line" y1="40" y2="40" stroke="#17618f" stroke-width="5"></line><circle id="estimate-dot" cy="40" r="7" fill="#b75218"></circle><text id="axis-min" x="45" y="84" text-anchor="middle"></text><text id="axis-max" x="555" y="84" text-anchor="middle"></text><text x="300" y="102" text-anchor="middle">Natural log loss (axis changes with selection)</text></svg>
+<noscript>This display needs JavaScript. The baseline table and discussion above remain available.</noscript></div>
 <script id="prediction-data" type="application/json">[{"type":"Physical or error","size":"Up to 1,000","year":2002,"year_c":-11,"fit":15.456853588111892,"lower":9.086890930878898,"upper":21.826816245344887,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2002,"year_c":-11,"fit":13.471811080036215,"lower":7.129862811529764,"upper":19.813759348542664,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2002,"year_c":-11,"fit":16.44021914155568,"lower":10.251169529779052,"upper":22.629268753332308,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2002,"year_c":-11,"fit":17.940729869193525,"lower":11.954782546632329,"upper":23.92667719175472,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2002,"year_c":-11,"fit":15.955687361117844,"lower":10.858067218127962,"upper":21.053307504107728,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2002,"year_c":-11,"fit":18.924095422637308,"lower":13.556170564286372,"upper":24.292020280988243,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2003,"year_c":-10,"fit":15.040856496169337,"lower":9.079760285261527,"upper":21.001952707077145,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2003,"year_c":-10,"fit":13.055813988093657,"lower":7.040898732863658,"upper":19.070729243323655,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2003,"year_c":-10,"fit":16.024222049613122,"lower":10.174030078786387,"upper":21.874414020439858,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2003,"year_c":-10,"fit":17.524732777250968,"lower":11.975876216694171,"upper":23.073589337807764,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2003,"year_c":-10,"fit":15.539690269175289,"lower":10.855180816799002,"upper":20.224199721551575,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2003,"year_c":-10,"fit":18.508098330694754,"lower":13.534666086922346,"upper":23.481530574467161,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2004,"year_c":-9,"fit":14.624859404226779,"lower":9.061159908281873,"upper":20.188558900171685,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2004,"year_c":-9,"fit":12.639816896151101,"lower":6.930180876306518,"upper":18.349452915995684,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2004,"year_c":-9,"fit":15.608224957670565,"lower":10.075865844386227,"upper":21.140584070954901,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2004,"year_c":-9,"fit":17.10873568530841,"lower":11.989175823844505,"upper":22.228295546772316,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2004,"year_c":-9,"fit":15.123693177232731,"lower":10.83820991849622,"upper":19.409176435969243,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2004,"year_c":-9,"fit":18.092101238752196,"lower":13.496747112440524,"upper":22.687455365063869,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2005,"year_c":-8,"fit":14.208862312284223,"lower":9.02844954967763,"upper":19.389275074890818,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2005,"year_c":-8,"fit":12.223819804208546,"lower":6.794038805407917,"upper":17.653600803009176,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2005,"year_c":-8,"fit":15.192227865728009,"lower":9.952849192118279,"upper":20.431606539337739,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2005,"year_c":-8,"fit":16.692738593365853,"lower":11.992545247883989,"upper":21.392931938847717,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2005,"year_c":-8,"fit":14.707696085290175,"lower":10.802834374967956,"upper":18.612557795612396,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2005,"year_c":-8,"fit":17.676104146809639,"lower":13.438018367434012,"upper":21.914189926185266,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2006,"year_c":-7,"fit":13.792865220341668,"lower":8.978258178733965,"upper":18.607472261949368,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2006,"year_c":-7,"fit":11.807822712265988,"lower":6.628349749204249,"upper":16.987295675327729,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2006,"year_c":-7,"fit":14.776230773785453,"lower":9.800588033703104,"upper":19.751873513867803,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2006,"year_c":-7,"fit":16.276741501423299,"lower":11.983073831582839,"upper":20.570409171263758,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2006,"year_c":-7,"fit":14.29169899334762,"lower":10.743126962672216,"upper":17.840271024023025,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2006,"year_c":-7,"fit":17.260107054867085,"lower":13.35276744014153,"upper":21.167446669592639,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2007,"year_c":-6,"fit":13.37686812839911,"lower":8.90629257221608,"upper":17.847443684582139,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2007,"year_c":-6,"fit":11.391825620323432,"lower":6.428641267555517,"upper":16.355009973091349,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2007,"year_c":-6,"fit":14.360233681842896,"lower":9.614204527622132,"upper":19.10626283606366,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2007,"year_c":-6,"fit":15.860744409480741,"lower":11.956748136752507,"upper":19.764740682208974,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2007,"year_c":-6,"fit":13.875701901405062,"lower":10.651012427771285,"upper":17.100391375038839,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2007,"year_c":-6,"fit":16.844109962924527,"lower":13.23369794757463,"upper":20.454521978274425,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2008,"year_c":-5,"fit":12.960871036456554,"lower":8.807138870523669,"upper":17.114603202389439,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2008,"year_c":-5,"fit":10.975828528380877,"lower":6.190298471181933,"upper":15.761358585579821,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2008,"year_c":-5,"fit":13.94423658990034,"lower":9.388536308624776,"upper":18.499936871175905,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2008,"year_c":-5,"fit":15.444747317538186,"lower":11.907992873101843,"upper":18.981501761974528,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2008,"year_c":-5,"fit":13.459704809462506,"lower":10.515775256949617,"upper":16.403634361975396,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2008,"year_c":-5,"fit":16.42811287098197,"lower":13.071822174292587,"upper":19.784403567671355,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2009,"year_c":-4,"fit":12.544873944513997,"lower":8.674114810520861,"upper":16.415633078507135,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2009,"year_c":-4,"fit":10.559831436438319,"lower":5.908892047296561,"upper":15.210770825580077,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2009,"year_c":-4,"fit":13.528239497957783,"lower":9.118493741427528,"upper":17.937985254488037,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2009,"year_c":-4,"fit":15.028750225595628,"lower":11.829075653498332,"upper":18.228424797692924,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2009,"year_c":-4,"fit":13.043707717519949,"lower":10.324027500421893,"upper":15.763387934618004,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2009,"year_c":-4,"fit":16.012115779039416,"lower":12.856780642305754,"upper":19.167450915773077,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2010,"year_c":-3,"fit":12.128876852571441,"lower":8.499289836835542,"upper":15.75846386830734,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2010,"year_c":-3,"fit":10.143834344495763,"lower":5.580609964859404,"upper":14.707058724132123,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2010,"year_c":-3,"fit":13.112242406015227,"lower":8.799569164743588,"upper":17.424915647286866,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2010,"year_c":-3,"fit":14.612753133653072,"lower":11.709471714511388,"upper":17.516034552794757,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2010,"year_c":-3,"fit":12.627710625577393,"lower":10.060914953788958,"upper":15.194506297365828,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2010,"year_c":-3,"fit":15.596118687096858,"lower":12.577935015772349,"upper":18.614302358421366,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2011,"year_c":-2,"fit":11.712879760628885,"lower":8.273858417204641,"upper":15.151901104053129,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2011,"year_c":-2,"fit":9.727837252553208,"lower":5.202725481484289,"upper":14.252949023622126,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2011,"year_c":-2,"fit":12.696245314072671,"lower":8.42842577723119,"upper":16.964064850914152,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2011,"year_c":-2,"fit":14.196756041710517,"lower":11.535551634968671,"upper":16.85796044845236,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2011,"year_c":-2,"fit":12.211713533634837,"lower":9.71330207383269,"upper":14.710124993436985,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2011,"year_c":-2,"fit":15.180121595154302,"lower":12.226383999003405,"upper":18.133859191305199,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2012,"year_c":-1,"fit":11.296882668686328,"lower":7.989062546524621,"upper":14.604702790848034,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2012,"year_c":-1,"fit":9.31184016061065,"lower":4.773988619765921,"upper":13.849691701455379,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2012,"year_c":-1,"fit":12.280248222130114,"lower":8.003420311583239,"upper":16.55707613267699,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2012,"year_c":-1,"fit":13.780758949767959,"lower":11.291418664770223,"upper":16.270099234765695,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2012,"year_c":-1,"fit":11.79571644169228,"lower":9.274304161133806,"upper":14.317128722250754,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2012,"year_c":-1,"fit":14.764124503211745,"lower":11.797385693626007,"upper":17.730863312797482,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2013,"year_c":0,"fit":10.880885576743772,"lower":7.637689562786271,"upper":14.124081590701273,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2013,"year_c":0,"fit":8.895843068668094,"lower":4.294821775830081,"upper":13.496864361506109,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2013,"year_c":0,"fit":11.864251130187558,"lower":7.524888202505523,"upper":16.203614057869594,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2013,"year_c":0,"fit":13.364761857825403,"lower":10.961959019703944,"upper":15.767564695946863,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2013,"year_c":0,"fit":11.379719349749724,"lower":8.746314667792733,"upper":14.013124031706715,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2013,"year_c":0,"fit":14.348127411269189,"lower":11.291928333000456,"upper":17.404326489537922,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2014,"year_c":1,"fit":10.464888484801216,"lower":7.21576443767047,"upper":13.714012531931964,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2014,"year_c":1,"fit":8.479845976725539,"lower":3.767252472945244,"upper":13.192439480505833,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2014,"year_c":1,"fit":11.448254038245002,"lower":6.995083872602195,"upper":15.90142420388781,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2014,"year_c":1,"fit":12.948764765882848,"lower":10.537966523064092,"upper":15.359563008701603,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2014,"year_c":1,"fit":10.963722257807168,"lower":8.139902006148709,"upper":13.787542509465627,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2014,"year_c":1,"fit":13.932130319326633,"lower":10.716386748697806,"upper":17.147873889955463,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2015,"year_c":2,"fit":10.048891392858659,"lower":6.723664479299484,"upper":13.374118306417834,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2015,"year_c":2,"fit":8.063848884782981,"lower":3.194606809170267,"upper":12.933090960395695,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2015,"year_c":2,"fit":11.032256946302445,"lower":6.417799373139299,"upper":15.64671451946559,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2015,"year_c":2,"fit":12.53276767394029,"lower":10.020343521733304,"upper":15.045191826147276,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2015,"year_c":2,"fit":10.547725165864611,"lower":7.469585845963476,"upper":13.625864485765746,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2015,"year_c":2,"fit":13.516133227384076,"lower":10.080510884577439,"upper":16.951755570190713,"n":5,"year_min":2007,"year_max":2015},{"type":"Physical or error","size":"Up to 1,000","year":2016,"year_c":3,"fit":9.632894300916103,"lower":6.166007910508307,"upper":13.099780691323899,"n":4,"year_min":2010,"year_max":2015},{"type":"Misuse or social","size":"Up to 1,000","year":2016,"year_c":3,"fit":7.647851792840425,"lower":2.581063903626617,"upper":12.714639682054234,"n":0,"year_min":null,"year_max":null},{"type":"Hacking or malware","size":"Up to 1,000","year":2016,"year_c":3,"fit":10.616259854359889,"lower":5.797800232323428,"upper":15.434719476396349,"n":1,"year_min":2014,"year_max":2014},{"type":"Physical or error","size":"Over 1,000","year":2016,"year_c":3,"fit":12.116770581997734,"lower":9.419653169290324,"upper":14.813887994705144,"n":8,"year_min":2012,"year_max":2016},{"type":"Misuse or social","size":"Over 1,000","year":2016,"year_c":3,"fit":10.131728073922055,"lower":6.749751906636435,"upper":13.513704241207675,"n":8,"year_min":2002,"year_max":2016},{"type":"Hacking or malware","size":"Over 1,000","year":2016,"year_c":3,"fit":13.10013613544152,"lower":9.395026782525576,"upper":16.805245488357464,"n":5,"year_min":2007,"year_max":2015}]</script>
-<script>
-(function () { ‘use strict’; function describe(row) { if (!row || row.n === 0) return { supported: false, warning: ‘No incidents in this type and size group. No estimate is shown.’ }; const outside = row.year &lt; row.year_min || row.year &gt; row.year_max; return { supported: true, fit: row.fit, lower: row.lower, upper: row.upper, dollars: Math.exp(row.fit), dollarLower: Math.exp(row.lower), dollarUpper: Math.exp(row.upper), count: row.n, warning: outside ? ‘This year is outside the years observed in this group. Treat this estimate with extra care.’ : (row.n &lt; 5 ? ‘This group has fewer than five incidents. Treat this estimate with extra care.’ : ‘This estimate comes from a small sample. It is not a forecast for an individual incident.’) }; } if (typeof module !== ‘undefined’ &amp;&amp; module.exports) { module.exports = { describe }; return; } const rows = JSON.parse(document.getElementById(‘prediction-data’).textContent); const type = document.getElementById(‘incident-type’); const size = document.getElementById(‘institution-size’); const year = document.getElementById(‘incident-year’); const number = x =&gt; x.toFixed(3); const money = x =&gt; ‘$’ + Math.round(x).toLocaleString(‘en-US’); function update() { const row = rows.find(r =&gt; r.type === type.value &amp;&amp; r.size === size.value &amp;&amp; r.year === Number(year.value)); const value = describe(row); const result = document.getElementById(‘prediction-result’); document.getElementById(‘prediction-warning’).textContent = value.warning; if (!value.supported) { result.textContent = ‘No supported estimate.’; document.getElementById(‘prediction-chart’).hidden = true; return; } result.innerHTML = ’
-<p>
-<strong>Predicted log loss:</strong> <span id="log-fit">’ + number(value.fit) + ’</span>
-</p>
-’ + ’
-<p>
-<strong>95% confidence interval:</strong> <span id="log-interval">’ + number(value.lower) + ’ to ’ + number(value.upper) + ’</span>
-</p>
-’ + ’
-<p>
-<strong>Predicted geometric mean loss:</strong> <span id="dollar-fit">’ + money(value.dollars) + ‘</span> (’ + money(value.dollarLower) + ’ to ’ + money(value.dollarUpper) + ’)
-</p>
-’ + ’
-<p>
-<p><strong>Incidents in this type and size group:</strong> ’ + value.count + ‘. Observed years:’ + row.year_min + ’b</p>
-<div id="quarto-navigation-envelope" class="hidden">
-<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl">STAT 330 Portfolio</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXItdGl0bGU=">STAT 330 Portfolio</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6Q2FzZSBTdHVkeQ==">Case Study</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2luZGV4Lmh0bWw=">/index.html</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6QUkgVXNl">AI Use</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2FpLXVzZS5odG1s">/ai-use.html</span></p>
-<div class="hidden quarto-markdown-envelope-contents" data-render-id="Zm9vdGVyLWNlbnRlcg==">
-<p>STAT 330 portfolio project</p>
-</div>
-</div>
-<div id="quarto-meta-markdown" class="hidden">
-<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW1ldGF0aXRsZQ==">Predicting Reported Cyber Incident Losses in Financial Institutions – STAT 330 Portfolio</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU=">Predicting Reported Cyber Incident Losses in Financial Institutions – STAT 330 Portfolio</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW9nY2FyZHRpdGxl">Predicting Reported Cyber Incident Losses in Financial Institutions – STAT 330 Portfolio</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW1ldGFzaXRlbmFtZQ==">STAT 330 Portfolio</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLXR3aXR0ZXJjYXJkZGVzYw==">A small public sample gives uncertain answers</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW9nY2FyZGRkZXNj">A small public sample gives uncertain answers</span></p>
-</div>
+<script> (function () {
+  'use strict';
+  function describe(row) {
+    if (!row || row.n === 0) return { supported: false, warning: 'No incidents in this type and size group. No estimate is shown.' };
+    const outside = row.year < row.year_min || row.year > row.year_max;
+    return {
+      supported: true,
+      fit: row.fit, lower: row.lower, upper: row.upper,
+      dollars: Math.exp(row.fit), dollarLower: Math.exp(row.lower), dollarUpper: Math.exp(row.upper),
+      count: row.n,
+      warning: outside ? 'This year is outside the years observed in this group. Treat this estimate with extra care.' :
+        (row.n < 5 ? 'This group has fewer than five incidents. Treat this estimate with extra care.' : 'This estimate comes from a small sample. It is not a forecast for an individual incident.')
+    };
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { describe }; return; }
+  const rows = JSON.parse(document.getElementById('prediction-data').textContent);
+  const type = document.getElementById('incident-type');
+  const size = document.getElementById('institution-size');
+  const year = document.getElementById('incident-year');
+  const number = x => x.toFixed(3);
+  const money = x => '$' + Math.round(x).toLocaleString('en-US');
+  function update() {
+    const row = rows.find(r => r.type === type.value && r.size === size.value && r.year === Number(year.value));
+    const value = describe(row);
+    const result = document.getElementById('prediction-result');
+    document.getElementById('prediction-warning').textContent = value.warning;
+    if (!value.supported) { result.textContent = 'No supported estimate.'; document.getElementById('prediction-chart').hidden = true; return; }
+    result.innerHTML = '<p><strong>Predicted log loss:</strong> <span id="log-fit">' + number(value.fit) + '</span></p>' +
+      '<p><strong>95% confidence interval:</strong> <span id="log-interval">' + number(value.lower) + ' to ' + number(value.upper) + '</span></p>' +
+      '<p><strong>Predicted geometric mean loss:</strong> <span id="dollar-fit">' + money(value.dollars) + '</span> (' + money(value.dollarLower) + ' to ' + money(value.dollarUpper) + ')</p>' +
+      '<p><strong>Incidents in this type and size group:</strong> ' + value.count + '. Observed years: ' + row.year_min + ' to ' + row.year_max + '.</p>';
+    const low = Math.floor(value.lower - 1), high = Math.ceil(value.upper + 1);
+    const x = v => 45 + 510 * (v - low) / (high - low);
+    const chart = document.getElementById('prediction-chart'); chart.hidden = false;
+    chart.setAttribute('aria-label', 'Predicted natural log loss ' + number(value.fit) + ', with a 95 percent confidence interval from ' + number(value.lower) + ' to ' + number(value.upper) + '. The axis changes with the selected estimate.');
+    document.getElementById('interval-line').setAttribute('x1', x(value.lower));
+    document.getElementById('interval-line').setAttribute('x2', x(value.upper));
+    document.getElementById('estimate-dot').setAttribute('cx', x(value.fit));
+    document.getElementById('axis-min').textContent = low;
+    document.getElementById('axis-max').textContent = high;
+  }
+  [type, size, year].forEach(control => control.addEventListener('change', update));
+  update();
+}());
+ </script>
+
+<p><em>Interactive display: predictions and 95% confidence intervals from the baseline model. The interval is for the mean log response, not an individual incident.</em></p>
+<p><a href="./ai-use.html">AI-use record and verification</a></p>
+</section>
+<section id="what-this-means" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
+<p>In this sample, type, size, and year give an uncertain description of reported losses and do not beat a simple average in validation. The size and type comparisons depend heavily on individual records. Public reporting, missing amounts, repeated institutions, and different loss definitions limit the answer. Grouping named institutions reduces one validation problem, but cannot remove every link between events. A useful next step is a larger sample with consistent loss definitions and more small institutions.</p>
+</section>
+<section id="data-code-and-references" class="level2">
+<h2 class="anchored" data-anchor-id="data-code-and-references">Data, code, and references</h2>
+<details><summary>Analysis code</summary><pre><code># Run from portfolio/: Rscript --vanilla scripts/analysis.R
+dir.create(&quot;results&quot;, showWarnings = FALSE)
+snapshot &lt;- read.csv(&quot;data/vcdb-loss-snapshot.csv&quot;, na.strings = c(&quot;&quot;, &quot;NA&quot;, &quot;Unknown&quot;), stringsAsFactors = FALSE)
+metadata &lt;- read.csv(&quot;data/institution-source.csv&quot;, stringsAsFactors = FALSE)
+usd &lt;- subset(snapshot, !is.na(currency) &amp; currency == &quot;USD&quot;)
+complete &lt;- usd[complete.cases(usd[c(&quot;year&quot;, &quot;employee_count&quot;)]), ]
+excluded &lt;- c(&quot;F61D6C46-14A7-42B2-8AD4-3808270BF631&quot;, &quot;2B6947F8-AFFA-41D2-9140-CC67CCC2FC9A&quot;)
+analysis &lt;- complete[!complete$incident_id %in% excluded, ]
+small &lt;- c(&quot;1 to 10&quot;, &quot;11 to 100&quot;, &quot;101 to 1000&quot;, &quot;Small&quot;)
+analysis$size &lt;- factor(ifelse(analysis$employee_count %in% small, &quot;Up to 1,000&quot;, &quot;Over 1,000&quot;), levels = c(&quot;Up to 1,000&quot;, &quot;Over 1,000&quot;))
+analysis$type &lt;- factor(ifelse(analysis$hacking == 1 | analysis$malware == 1, &quot;Hacking or malware&quot;, ifelse(analysis$misuse == 1 | analysis$social == 1, &quot;Misuse or social&quot;, &quot;Physical or error&quot;)), levels = c(&quot;Physical or error&quot;, &quot;Misuse or social&quot;, &quot;Hacking or malware&quot;))
+analysis$year_c &lt;- analysis$year - 2013
+analysis$log_loss &lt;- log(analysis$loss_amount)
+analysis$institution_source &lt;- metadata$institution_source[match(analysis$incident_id, metadata$incident_id)]
+# Combine source-name variants at the parent-institution level, conservatively.
+analysis$institution_group &lt;- analysis$institution_source
+analysis$institution_group[grepl(&quot;Wells Fargo&quot;, analysis$institution_source, ignore.case = TRUE)] &lt;- &quot;Wells Fargo&quot;
+analysis$institution_group[grepl(&quot;Citibank|Citigroup&quot;, analysis$institution_source, ignore.case = TRUE)] &lt;- &quot;Citigroup&quot;
+stopifnot(nrow(snapshot) == 61, nrow(usd) == 35, nrow(complete) == 28, nrow(analysis) == 26,
+          !anyDuplicated(analysis$incident_id), !anyNA(analysis$institution_group))
+baseline &lt;- lm(log_loss ~ type + size + year_c, data = analysis)
+term_names &lt;- c(&quot;typeMisuse or social&quot;, &quot;typeHacking or malware&quot;, &quot;sizeOver 1,000&quot;, &quot;year_c&quot;)
+term_labels &lt;- c(&quot;Misuse/social vs. physical/error&quot;, &quot;Hacking/malware vs. physical/error&quot;, &quot;Over 1,000 vs. up to 1,000 employees&quot;, &quot;One year later&quot;)
+ratio_table &lt;- function(model) {
+  ci &lt;- confint(model)[term_names, , drop = FALSE]
+  data.frame(Comparison = term_labels, Ratio = exp(coef(model)[term_names]), Lower = exp(ci[, 1]), Upper = exp(ci[, 2]), row.names = NULL)
+}
+baseline_results &lt;- ratio_table(baseline)
+
+# Course family 1: repeated, grouped five-fold cross-validation.
+# All incidents from a named parent institution remain together in each repeat.
+set.seed(330)
+groups &lt;- sort(unique(analysis$institution_group))
+cv &lt;- data.frame()
+assignments &lt;- data.frame()
+for (repeat_id in seq_len(100)) {
+  group_folds &lt;- sample(rep(seq_len(5), length.out = length(groups)))
+  fold &lt;- group_folds[match(analysis$institution_group, groups)]
+  predictions &lt;- rep(NA_real_, nrow(analysis))
+  constant &lt;- rep(NA_real_, nrow(analysis))
+  for (k in seq_len(5)) {
+    train &lt;- analysis[fold != k, ]
+    test &lt;- analysis[fold == k, ]
+    fit &lt;- lm(log_loss ~ type + size + year_c, data = train)
+    stopifnot(fit$rank == length(coef(baseline)),
+              !any(test$institution_group %in% train$institution_group))
+    predictions[fold == k] &lt;- predict(fit, newdata = test)
+    constant[fold == k] &lt;- mean(train$log_loss)
+  }
+  stopifnot(all(is.finite(predictions)), all(is.finite(constant)))
+  cv &lt;- rbind(cv, data.frame(Repeat = repeat_id,
+    Regression = sqrt(mean((analysis$log_loss - predictions)^2)),
+    Constant = sqrt(mean((analysis$log_loss - constant)^2))))
+  assignments &lt;- rbind(assignments, data.frame(Repeat = repeat_id, incident_id = analysis$incident_id,
+                                              institution_group = analysis$institution_group, Fold = fold))
+}
+cv_summary &lt;- data.frame(Model = c(&quot;Regression&quot;, &quot;Training mean only&quot;),
+  Mean_RMSE = c(mean(cv$Regression), mean(cv$Constant)),
+  Split_P10 = c(unname(quantile(cv$Regression, .1)), unname(quantile(cv$Constant, .1))),
+  Split_P90 = c(unname(quantile(cv$Regression, .9)), unname(quantile(cv$Constant, .9))))
+
+# Course family 2: influence sensitivity, not just diagnostic plots.
+cook &lt;- cooks.distance(baseline)
+threshold &lt;- 4 / nrow(analysis)
+flagged &lt;- which(cook &gt; threshold)
+stopifnot(length(flagged) &gt; 0, nrow(analysis) - length(flagged) &gt; 5)
+reduced &lt;- lm(log_loss ~ type + size + year_c, data = analysis[-flagged, ])
+influence &lt;- data.frame(incident_id = analysis$incident_id, institution = analysis$institution_source,
+                        Cook = unname(cook), Flagged = cook &gt; threshold,
+                        loss = analysis$loss_amount, type = analysis$type, size = analysis$size)
+sensitivity &lt;- rbind(transform(ratio_table(baseline), Fit = &quot;All 26 incidents&quot;),
+                     transform(ratio_table(reduced), Fit = paste0(&quot;Without &quot;, length(flagged), &quot; flagged incidents&quot;)))
+single_removal &lt;- do.call(rbind, lapply(flagged, function(i) {
+  m &lt;- lm(log_loss ~ type + size + year_c, data = analysis[-i, ])
+  data.frame(Removed = analysis$incident_id[i], Size_ratio = exp(coef(m)[&quot;sizeOver 1,000&quot;]),
+             Hacking_ratio = exp(coef(m)[&quot;typeHacking or malware&quot;]), row.names = NULL)
+}))
+
+# Interactive extension: fixed prediction grid, using exactly the core model.
+grid &lt;- expand.grid(type = levels(analysis$type), size = levels(analysis$size), year = 2002:2016,
+                    KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
+grid$type &lt;- factor(grid$type, levels = levels(analysis$type))
+grid$size &lt;- factor(grid$size, levels = levels(analysis$size))
+grid$year_c &lt;- grid$year - 2013
+pred &lt;- predict(baseline, newdata = grid, interval = &quot;confidence&quot;, level = .95)
+grid$fit &lt;- pred[, &quot;fit&quot;]
+grid$lower &lt;- pred[, &quot;lwr&quot;]
+grid$upper &lt;- pred[, &quot;upr&quot;]
+grid$n &lt;- vapply(seq_len(nrow(grid)), function(i) sum(analysis$type == grid$type[i] &amp; analysis$size == grid$size[i]), integer(1))
+grid$year_min &lt;- vapply(seq_len(nrow(grid)), function(i) {
+  y &lt;- analysis$year[analysis$type == grid$type[i] &amp; analysis$size == grid$size[i]]
+  if (length(y)) min(y) else NA_real_
+}, numeric(1))
+grid$year_max &lt;- vapply(seq_len(nrow(grid)), function(i) {
+  y &lt;- analysis$year[analysis$type == grid$type[i] &amp; analysis$size == grid$size[i]]
+  if (length(y)) max(y) else NA_real_
+}, numeric(1))
+
+# Independent calculation: reconstruct OLS and intervals from normal equations.
+# This does not call predict(), coef(), vcov(), or confint().
+X &lt;- model.matrix(~ type + size + year_c, data = analysis)
+Z &lt;- model.matrix(~ type + size + year_c, data = grid)
+b_manual &lt;- solve(crossprod(X), crossprod(X, analysis$log_loss))
+residual_manual &lt;- analysis$log_loss - drop(X %*% b_manual)
+sigma2_manual &lt;- sum(residual_manual^2) / (nrow(X) - ncol(X))
+V_manual &lt;- sigma2_manual * solve(crossprod(X))
+fit_manual &lt;- drop(Z %*% b_manual)
+se_manual &lt;- sqrt(rowSums((Z %*% V_manual) * Z))
+t_manual &lt;- qt(.975, df = nrow(X) - ncol(X))
+manual &lt;- cbind(fit_manual, fit_manual - t_manual * se_manual, fit_manual + t_manual * se_manual)
+manual_error &lt;- max(abs(unname(pred) - manual))
+stopifnot(manual_error &lt; 1e-8, all(grid$lower &lt;= grid$fit), all(grid$fit &lt;= grid$upper),
+          all(grid$n[grid$type == &quot;Misuse or social&quot; &amp; grid$size == &quot;Up to 1,000&quot;] == 0))
+
+write.csv(analysis, &quot;results/analysis-data.csv&quot;, row.names = FALSE)
+write.csv(baseline_results, &quot;results/baseline-ratios.csv&quot;, row.names = FALSE)
+write.csv(cv, &quot;results/cv-repeats.csv&quot;, row.names = FALSE)
+write.csv(cv_summary, &quot;results/cv-summary.csv&quot;, row.names = FALSE)
+write.csv(assignments, &quot;results/cv-folds.csv&quot;, row.names = FALSE)
+write.csv(influence, &quot;results/influence.csv&quot;, row.names = FALSE)
+write.csv(sensitivity, &quot;results/sensitivity-ratios.csv&quot;, row.names = FALSE)
+write.csv(single_removal, &quot;results/single-removal.csv&quot;, row.names = FALSE)
+write.csv(grid, &quot;results/prediction-grid.csv&quot;, row.names = FALSE)
+jsonlite::write_json(grid, &quot;results/prediction-grid.json&quot;, dataframe = &quot;rows&quot;, auto_unbox = TRUE, digits = 15, na = &quot;null&quot;)
+verification &lt;- list(grid_rows = nrow(grid), manual_max_abs_error = manual_error,
+  residual_df = df.residual(baseline), grouped_cv_repeats = 100, folds_per_repeat = 5,
+  institution_groups = length(groups), rmse_mean_difference = mean(cv$Regression - cv$Constant),
+  regression_better_repeats = sum(cv$Regression &lt; cv$Constant),
+  flagged_ids = analysis$incident_id[flagged])
+jsonlite::write_json(verification, &quot;results/verification.json&quot;, auto_unbox = TRUE, pretty = TRUE, digits = 15)
+writeLines(capture.output(sessionInfo()), &quot;results/session-info.txt&quot;)
+print(baseline_results)
+print(cv_summary)
+print(influence[flagged, ])
+print(sensitivity)
+print(verification)</code></pre></details>
+<ul>
+<li><a href="https://github.com/EmilianoSantacruz/stat330-cyber-losses">Project repository</a>. The <code>data/</code> folder contains the input snapshot and institution-source mapping. Run <code>quarto render</code> from the project folder to rebuild both pages and the analysis.</li>
+<li>Verizon RISK Team and VERIS contributors. <a href="https://github.com/vz-risk/VCDB/tree/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1">VCDB, fixed version f6f98c00f66ab35f5b49977a5852ce94a5bb31d1</a>. Adapted data: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Public institution names are included for validation; no customer or employee identifiers are included.</li>
+<li>VERIS Framework: <a href="https://verisframework.org/victim-demo.html">victim size definitions</a> and <a href="https://verisframework.org/impact.html">impact fields</a>.</li>
+<li>Excluded budget: JPMorgan Chase, <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/JPMC-AR2014-MDA.pdf">2014 Annual Report, p. 142</a>. Excluded unrelated fine: <a href="https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/2B6947F8-AFFA-41D2-9140-CC67CCC2FC9A.json">Cignet source record</a>.</li>
+<li>Influence review: pinned VCDB records for <a href="https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/2EBB1ADC-0A84-4E7B-915C-7B794277CCC1.json">APEX Cary</a> and <a href="https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/3E0E7CFE-24D7-4516-8090-3890298EB4A0.json">Lincoln Financial</a>.</li>
+<li>R documentation: <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html">linear models</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/influence.measures.html">influence measures</a>, and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html">prediction intervals and confidence intervals</a>.</li>
+</ul>
+
+
 </section>
 
-</main> <!-- /main -->
-<script id = "quarto-html-after-body" type="application/javascript">
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -3234,15 +3402,15 @@ This display needs JavaScript. The baseline table and discussion above remain av
     }
   });
   </script>
-</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main></div> <!-- /content -->
+</div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
        
     </div>   
     <div class="nav-footer-center">
-      <div class="footer-contents">STAT 330 portfolio project</div>  
-    </div>
+<p>STAT 330 portfolio project</p>
+</div>
     <div class="nav-footer-right">
        
     </div>
