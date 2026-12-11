@@ -1,0 +1,11 @@
+{
+  "grid_rows": 90,
+  "manual_max_abs_error": 1.953992523340276e-14,
+  "residual_df": 21,
+  "grouped_cv_repeats": 100,
+  "folds_per_repeat": 5,
+  "institution_groups": 22,
+  "rmse_mean_difference": 0.3346447040416483,
+  "regression_better_repeats": 6,
+  "flagged_ids": ["2EBB1ADC-0A84-4E7B-915C-7B794277CCC1", "3E0E7CFE-24D7-4516-8090-3890298EB4A0"]
+}

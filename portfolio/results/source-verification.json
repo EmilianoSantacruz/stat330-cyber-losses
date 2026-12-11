@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "snapshot_records_checked": 61,
+  "source_commit": "f6f98c00f66ab35f5b49977a5852ce94a5bb31d1",
+  "fields_checked": [
+    "loss_amount",
+    "currency",
+    "year",
+    "employee_count",
+    "six_action_flags",
+    "institution",
+    "source_filename"
+  ]
+}

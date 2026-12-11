@@ -4,76 +4,90 @@
     "href": "ai-use.html",
     "title": "AI Use and Verification",
     "section": "",
-    "text": "AI system and date: OpenAI ChatGPT/Codex, November 10, 2026."
+    "text": "System: OpenAI ChatGPT/Codex. Dates: November 10 and December 10, 2026.\nOur baseline used 26 incidents and predicted natural log loss from type, size, and year. Its R-squared was 0.260. The size ratio was 12.0, with a 95% interval of 0.28 to 521.5. Only five records involved smaller institutions. We wanted readers to see this uncertainty rather than focus on one large estimate."
   },
   {
-    "objectID": "ai-use.html#customized-prompt",
-    "href": "ai-use.html#customized-prompt",
+    "objectID": "ai-use.html#starting-point",
+    "href": "ai-use.html#starting-point",
     "title": "AI Use and Verification",
-    "section": "Customized prompt",
-    "text": "Customized prompt\n\nI am creating a regression case study in R and Quarto. My question is: To what extent do incident type, institution size, and event year help predict reported economic losses from cyber incidents at financial institutions? The response is natural log of positive reported monetary loss in nominal USD. Predictors are incident type (physical or error, misuse or social, hacking or malware), institution size (up to 1,000 or over 1,000 employees), and incident year centered at 2013. The course-based core model is lm(log_loss ~ type + size + year_c). We have 26 incidents from 2002 to 2016. The baseline R-squared is 0.260. The estimated geometric mean loss ratio for larger versus smaller institutions is 12.0, with a 95% confidence interval from 0.28 to 521.5. Only five records involve smaller institutions, and none of those have misuse or social incidents. Suggest three feasible beyond-course extensions that strengthen this same regression question. For each, explain how it helps, how its result would enter the case study, the implementation steps, and two independent checks. Keep repeated cross-validation and influence sensitivity as the two separate course-method elements. Do not choose for me."
+    "section": "",
+    "text": "System: OpenAI ChatGPT/Codex. Dates: November 10 and December 10, 2026.\nOur baseline used 26 incidents and predicted natural log loss from type, size, and year. Its R-squared was 0.260. The size ratio was 12.0, with a 95% interval of 0.28 to 521.5. Only five records involved smaller institutions. We wanted readers to see this uncertainty rather than focus on one large estimate."
   },
   {
-    "objectID": "ai-use.html#proposed-extension",
-    "href": "ai-use.html#proposed-extension",
+    "objectID": "ai-use.html#substantive-prompts",
+    "href": "ai-use.html#substantive-prompts",
     "title": "AI Use and Verification",
-    "section": "Proposed extension",
-    "text": "Proposed extension\nWe selected an interactive display of the regression predictions and their 95% confidence intervals. Readers will choose incident type, institution size, and a year from 2002 to 2016. The display will show how predictions and uncertainty change and flag groups with no observations. We will include it in the case-study page with a short explanation of what it adds to our research question."
+    "section": "Substantive prompts",
+    "text": "Substantive prompts\nThe customized extension-selection prompt from our checkpoint was:\n\nI am creating a regression case study in R and Quarto. My question is: To what extent do incident type, institution size, and event year help predict reported economic losses from cyber incidents at financial institutions? The response is natural log of positive reported monetary loss in nominal USD. Predictors are incident type (physical or error, misuse or social, hacking or malware), institution size (up to 1,000 or over 1,000 employees), and incident year centered at 2013. The course-based core model is lm(log_loss ~ type + size + year_c). We have 26 incidents from 2002 to 2016. The baseline R-squared is 0.260. The estimated geometric mean loss ratio for larger versus smaller institutions is 12.0, with a 95% confidence interval from 0.28 to 521.5. Only five records involve smaller institutions, and none of those have misuse or social incidents. Suggest three feasible beyond-course extensions that strengthen this same regression question. For each, explain how it helps, how its result would enter the case study, the implementation steps, and two independent checks. Keep repeated cross-validation and influence sensitivity as the two separate course-method elements. Do not choose for me.\n\nFor the final implementation, the request to Codex was:\n\nOkay ahora vamos a hacer el la parte final del proyecto. Mira, te voy a mandar todos los requerimientos que piden para la entrega final. Quiero que lo compares con lo que tenemos ahorita y ver qué hace falta. Analiza lo que haga falta y completa todo lo que haga falta y entrégame los entregables, o sea dame el zip completo para entregarlo y ya, completar la parte final. Por así decirlo, dame el entregable final que debo de dar\n\nThe writing follow-up was:\n\nTodo lo que tengas que escribir escribelo muy sencillo y casual para todos los textos usa $natural-english-writing los que ya esten y para lo que vas a hacer"
   },
   {
-    "objectID": "ai-use.html#two-planned-verification-checks",
-    "href": "ai-use.html#two-planned-verification-checks",
+    "objectID": "ai-use.html#decisions",
+    "href": "ai-use.html#decisions",
     "title": "AI Use and Verification",
-    "section": "Two planned verification checks",
-    "text": "Two planned verification checks\n\nCompare with R: Compare the display’s predictions and interval endpoints with saved results from predict.lm for both size groups and all incident types. Check the controls and warnings. Use the official R documentation to confirm the meaning of the confidence intervals.\nManual calculation: For one supported example, calculate the prediction from the model coefficients. Calculate the confidence interval using the coefficient covariance matrix and the t critical value with 21 residual degrees of freedom. Compare it with R and the display."
+    "section": "Decisions",
+    "text": "Decisions\n\nAccepted: An interactive prediction display using the same regression. It shows the fitted value, its 95% confidence interval, and the number of incidents in the selected type-size group.\nChanged: We use natural log loss as the main scale. Dollar values are labeled geometric mean losses. We hide the empty type-size group’s estimate and warn about years outside the observed group range.\nNot selected: A random forest comparator. Our sample is too small to make that a useful extra step here.\nKept separate: Grouped cross-validation and influence sensitivity are the two course-method elements. The display adds a way to explore their uncertainty; it does not replace either analysis.\n\nThe working display and its interpretation appear in the case study under “Explore the model and its uncertainty.” The default example shows predicted log loss of 14.348, with an interval from 11.292 to 17.404."
   },
   {
-    "objectID": "ai-use.html#decisions-and-limitation",
-    "href": "ai-use.html#decisions-and-limitation",
+    "objectID": "ai-use.html#independent-verification",
+    "href": "ai-use.html#independent-verification",
     "title": "AI Use and Verification",
-    "section": "Decisions and limitation",
-    "text": "Decisions and limitation\nWe chose the interactive display because it helps explain the wide uncertainty in our baseline. We did not select a random forest because our sample is small. We will label exponentiated predictions as geometric mean losses. The display cannot fix missing loss data or the small sample."
+    "section": "Independent verification",
+    "text": "Independent verification\n\nSeparate matrix calculation: We rebuilt the least-squares coefficients from the design matrix and response using the normal equations. We computed residual variance, standard errors, and t intervals with 21 residual degrees of freedom. This calculation does not call predict, coef, vcov, or confint. Across all 90 grid rows, the largest absolute difference from R’s predict.lm output was less than 2 × 10^-14. This checks the numerical predictions and both interval endpoints. Code and results are in scripts/analysis.R and results/verification.json.\nDisplay comparison and boundary checks: We ran the display’s actual JavaScript against the saved R grid. All 75 supported rows kept the correct fit and both endpoints; exponentiating and taking logs returned the original values within 10^-12. All 15 rows for the empty group were suppressed. The test is in scripts/verify-widget.cjs, with results in results/widget-verification.json. We also checked the live controls for a supported group, the empty group, and a year outside a group’s observed range.\n\nWe checked the official R prediction documentation: interval = \"confidence\" gives uncertainty about the mean response on the fitted log scale. It is not an interval for a new incident. A second AI response was not used as verification."
+  },
+  {
+    "objectID": "ai-use.html#remaining-limitation",
+    "href": "ai-use.html#remaining-limitation",
+    "title": "AI Use and Verification",
+    "section": "Remaining limitation",
+    "text": "Remaining limitation\nCorrect calculations do not make the model reliable for every institution. The sample is small and selected, some institutions repeat, and the usual regression intervals assume independent errors. The display cannot fix missing losses or different loss definitions."
   },
   {
     "objectID": "ai-use.html#other-ai-use",
     "href": "ai-use.html#other-ai-use",
     "title": "AI Use and Verification",
     "section": "Other AI use",
-    "text": "Other AI use\nChatGPT/Codex helped find public data, check data availability, prepare the website and AI plan, and render and publish the site."
+    "text": "Other AI use\nChatGPT/Codex helped find and check the public data, write and revise the analysis code and text, build the interactive display, and prepare and publish the website and ZIP. The source checks, repeated validation, sensitivity fits, and verification tests were executed, rather than accepted from an AI answer alone."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Predicting Reported Cyber Incident Losses in Financial Institutions",
     "section": "",
-    "text": "To what extent do incident type, institution size, and event year help predict reported economic losses from cyber incidents at financial institutions?\nOur audience is risk management and cybersecurity teams at financial institutions. We want to understand which incident characteristics help explain differences in reported losses."
+    "text": "How much can incident type, institution size, and event year tell us about reported losses from cyber incidents at financial institutions? This question matters to risk and cybersecurity teams that need to understand financial exposure. We study reported losses, rather than the chance of an attack. Our goal is to see whether these three recorded features help predict loss. The results cannot tell a bank how much to spend on security or insurance.\nWe use the VERIS Community Database, a public collection of reported security incidents. Each row is one incident. We fixed the repository version so the data stay the same when someone runs the project again. From finance and insurance records, we found 61 positive loss amounts. Keeping amounts explicitly recorded in USD, with known size and year, leaves 28. We exclude a security budget and a fine unrelated to the described disclosure event. The final sample has 26 incidents from 2002 to 2016.\nThe response is natural log loss in nominal USD. Size means up to 1,000 employees or over 1,000. We assign hacking or malware first, then misuse or social engineering, then physical incidents or errors. This rule gives every incident one type. Missing losses are not zero. Reported amounts include theft, fines, and settlements, so they do not all measure the same financial outcome. Most financial records lack usable losses, which limits how well this sample represents the sector."
   },
   {
-    "objectID": "index.html#research-question",
-    "href": "index.html#research-question",
+    "objectID": "index.html#the-question-and-the-data",
+    "href": "index.html#the-question-and-the-data",
     "title": "Predicting Reported Cyber Incident Losses in Financial Institutions",
     "section": "",
-    "text": "To what extent do incident type, institution size, and event year help predict reported economic losses from cyber incidents at financial institutions?\nOur audience is risk management and cybersecurity teams at financial institutions. We want to understand which incident characteristics help explain differences in reported losses."
+    "text": "How much can incident type, institution size, and event year tell us about reported losses from cyber incidents at financial institutions? This question matters to risk and cybersecurity teams that need to understand financial exposure. We study reported losses, rather than the chance of an attack. Our goal is to see whether these three recorded features help predict loss. The results cannot tell a bank how much to spend on security or insurance.\nWe use the VERIS Community Database, a public collection of reported security incidents. Each row is one incident. We fixed the repository version so the data stay the same when someone runs the project again. From finance and insurance records, we found 61 positive loss amounts. Keeping amounts explicitly recorded in USD, with known size and year, leaves 28. We exclude a security budget and a fine unrelated to the described disclosure event. The final sample has 26 incidents from 2002 to 2016.\nThe response is natural log loss in nominal USD. Size means up to 1,000 employees or over 1,000. We assign hacking or malware first, then misuse or social engineering, then physical incidents or errors. This rule gives every incident one type. Missing losses are not zero. Reported amounts include theft, fines, and settlements, so they do not all measure the same financial outcome. Most financial records lack usable losses, which limits how well this sample represents the sector."
   },
   {
-    "objectID": "index.html#data-source",
-    "href": "index.html#data-source",
+    "objectID": "index.html#a-baseline-with-wide-uncertainty",
+    "href": "index.html#a-baseline-with-wide-uncertainty",
     "title": "Predicting Reported Cyber Incident Losses in Financial Institutions",
-    "section": "Data source",
-    "text": "Data source\nWe use the VERIS Community Database (VCDB). Each row is one incident. The response is reported loss in USD. Predictors are incident type, employee-count category, and incident year.\nThe code below embeds 61 finance-and-insurance records with positive reported losses. Keeping USD records with known size and year, and excluding a security-budget amount and an unrelated fine, leaves 26 incidents. Public reports are not a random sample, and missing losses are not zero.\nThe embedded data are adapted from VCDB under CC BY-SA 4.0. No customer or employee identifiers are included. The code contains the data and preparation steps needed to reproduce the baseline."
+    "section": "A baseline with wide uncertainty",
+    "text": "A baseline with wide uncertainty\nWe fit an additive linear regression with incident type, size, and year. We center year at 2013. Taking logs reduces the effect of the very wide dollar range, from $300 to $185 million. Each exponentiated coefficient describes a ratio of geometric mean reported losses, holding the other predictors fixed. These ratios are associations, not effects caused by size or incident type.\nThe model explains about 26% of the sample variation in log loss. The estimated size ratio is 12.0, but its 95% confidence interval runs from 0.28 to 521.52. That range includes 1 and is too wide to support a clear size difference. Only five incidents involve smaller institutions. None of those are misuse or social incidents, and just one involves hacking or malware. The model must therefore make comparisons with little overlap. Its usual confidence intervals also assume independent errors, although some institutions appear repeatedly.\n\n\nShow code\ndisplay &lt;- baseline_results\ndisplay[-1] &lt;- lapply(display[-1], function(x) formatC(x, digits = 3, format = \"g\"))\nnames(display) &lt;- c(\"Comparison\", \"Loss ratio\", \"95% CI lower\", \"95% CI upper\")\nknitr::kable(display, align = c(\"l\", \"r\", \"r\", \"r\"))\n\n\n\n\nTable 1: Baseline geometric mean loss ratios and model-based 95% confidence intervals. Reference groups are physical/error and up to 1,000 employees.\n\n\n\n\n\n\n\n\n\n\n\n\nComparison\nLoss ratio\n95% CI lower\n95% CI upper\n\n\n\n\nMisuse/social vs. physical/error\n0.137\n0.00371\n5.09\n\n\nHacking/malware vs. physical/error\n2.67\n0.0647\n111\n\n\nOver 1,000 vs. up to 1,000 employees\n12\n0.276\n522\n\n\nOne year later\n0.66\n0.408\n1.07"
   },
   {
-    "objectID": "index.html#baseline",
-    "href": "index.html#baseline",
+    "objectID": "index.html#does-the-model-predict-better-than-a-simple-average",
+    "href": "index.html#does-the-model-predict-better-than-a-simple-average",
     "title": "Predicting Reported Cyber Incident Losses in Financial Institutions",
-    "section": "Baseline",
-    "text": "Baseline\nOur baseline predicts natural log loss from incident type, institution size, and year. Its R-squared is 0.260. The estimated loss ratio for larger versus smaller institutions is 12.0, with a 95% confidence interval of 0.28 to 521.5. Only five incidents involve smaller institutions, so the comparison is uncertain."
+    "section": "Does the model predict better than a simple average?",
+    "text": "Does the model predict better than a simple average?\nWe compared the regression with an intercept-only model using 100 repeats of five-fold cross-validation. Both models used the same folds. We grouped Wells Fargo name variants together and combined Citibank with Citigroup, leaving 22 institution groups. Each group stayed in one fold within a repeat. This prevents incidents from the same named institution appearing in both training and testing. We calculated root mean squared error on the natural log scale, giving each incident equal weight.\nThe regression had a mean RMSE of 4.00, compared with 3.66 for the training-mean model. Lower is better. The regression won in only six of the 100 repeats. The split ranges below describe changes across folds, not confidence intervals from 100 independent samples. These results suggest that the three predictors do not improve prediction in this small sample. They do not prove that these features are useless in a larger or better dataset.\n\n\nShow code\ndisplay_cv &lt;- cv_summary\nnames(display_cv) &lt;- c(\"Model\", \"Mean RMSE\", \"Split P10\", \"Split P90\")\nknitr::kable(display_cv, digits = 2, align = c(\"l\", \"r\", \"r\", \"r\"))\n\n\n\n\nTable 2: Repeated grouped five-fold validation on natural log loss. P10 and P90 summarize split variation, not sampling uncertainty.\n\n\n\n\n\n\nModel\nMean RMSE\nSplit P10\nSplit P90\n\n\n\n\nRegression\n4.00\n3.69\n4.34\n\n\nTraining mean only\n3.66\n3.58\n3.75"
   },
   {
-    "objectID": "index.html#project-links",
-    "href": "index.html#project-links",
+    "objectID": "index.html#how-much-do-individual-incidents-matter",
+    "href": "index.html#how-much-do-individual-incidents-matter",
     "title": "Predicting Reported Cyber Incident Losses in Financial Institutions",
-    "section": "Project links",
-    "text": "Project links\n\nAI-use record\nGitHub repository"
+    "section": "How much do individual incidents matter?",
+    "text": "How much do individual incidents matter?\nWe used Cook’s distance to flag records above 4/26, then refit the model without the flagged records. This is a sensitivity check, not an automatic rule for deleting data. Two records were flagged: a $300 malware loss at APEX Cary Insurance Agency and a $450,000 fine involving Lincoln Financial. We checked both against the pinned VCDB records. Both describe recorded financial consequences, so we kept them in the main analysis.\nRemoving both changes the size ratio from 12.0 to 1.48 and the hacking-or-malware ratio from 2.67 to 14.28. Their confidence intervals still include 1. Removing APEX alone changes the size ratio to 1.24. This record is the only small-institution hacking case, so it carries unusual weight. The comparison shows why a large coefficient here is a weak basis for a practical decision. Valid small losses can matter as much as very large ones.\n\n\nShow code\npar(mar = c(4.5, 12.5, 1, 1))\nplot(NA, xlim = c(.002, 1500), ylim = c(.5, 4.5), log = \"x\", yaxt = \"n\", xaxt = \"n\",\n     xlab = \"Geometric mean loss ratio (logarithmic scale)\", ylab = \"\", bty = \"n\")\nabline(v = 1, col = \"#727272\", lty = 2)\naxis(1, at = c(.01, .1, 1, 10, 100, 1000), labels = c(\"0.01\", \"0.1\", \"1\", \"10\", \"100\", \"1,000\"))\naxis(2, at = 4:1, labels = c(\"Misuse/social\", \"Hacking/malware\", \"Over 1,000 employees\", \"One year later\"), las = 1, tick = FALSE, cex.axis = .85)\nfor (i in 1:2) {\n  d &lt;- sensitivity[sensitivity$Fit == unique(sensitivity$Fit)[i], ]\n  y &lt;- (4:1) + c(.10, -.10)[i]\n  color &lt;- c(\"#17618f\", \"#b75218\")[i]\n  segments(d$Lower, y, d$Upper, y, col = color, lwd = 2)\n  points(d$Ratio, y, col = color, pch = c(16, 17)[i], cex = 1.1)\n}\nlegend(\"bottomright\", legend = unique(sensitivity$Fit), col = c(\"#17618f\", \"#b75218\"), pch = c(16,17), bty = \"n\", cex = .8)\n\n\n\n\n\n\n\n\nFigure 1: Coefficient ratios with and without the two flagged incidents. Lines show model-based 95% confidence intervals. The horizontal axis uses a logarithmic scale; 1 means no estimated difference."
+  },
+  {
+    "objectID": "index.html#explore-the-model-and-its-uncertainty",
+    "href": "index.html#explore-the-model-and-its-uncertainty",
+    "title": "Predicting Reported Cyber Incident Losses in Financial Institutions",
+    "section": "Explore the model and its uncertainty",
+    "text": "Explore the model and its uncertainty\nThe influence results made a single prediction seem too easy to overread. Our AI-supported extension lets readers choose type, size, and year and see the fitted log loss with its 95% confidence interval. It also shows the number of incidents in that type-size group. It hides estimates for the empty group and warns when a year falls outside that group’s observed years. The feature communicates the same regression rather than adding another model.\nFor a larger institution with a hacking or malware incident in 2013, predicted log loss is 14.348, with an interval from 11.292 to 17.404. The wide interval matters more than the single estimate. Exponentiated values are geometric mean losses, not arithmetic mean losses or individual forecasts. We checked all 90 grid rows against a separate matrix calculation and tested the display against saved R results. Details and the AI prompts are in the AI-use record.\n\n\nIncident typePhysical or errorMisuse or socialHacking or malware Institution sizeUp to 1,000Over 1,000 Incident year200220032004200520062007200820092010201120122013201420152016\n\n\n\n\n\n\n\nNatural log loss (axis changes with selection)\n\n\nThis display needs JavaScript. The baseline table and discussion above remain available."
   }
 ]

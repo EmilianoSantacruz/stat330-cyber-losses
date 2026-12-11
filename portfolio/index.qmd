@@ -1,143 +1,124 @@
 ---
 title: "Predicting Reported Cyber Incident Losses in Financial Institutions"
+subtitle: "A small public sample gives uncertain answers"
 author: "Fernanda Lopez, Emiliano Santacruz, and Aidee Mendez"
 ---
 
-## Research question
-
-To what extent do incident type, institution size, and event year help predict reported economic losses from cyber incidents at financial institutions?
-
-Our audience is risk management and cybersecurity teams at financial institutions. We want to understand which incident characteristics help explain differences in reported losses.
-
-## Data source
-
-We use the [VERIS Community Database (VCDB)](https://github.com/vz-risk/VCDB/tree/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1). Each row is one incident. The response is reported loss in USD. Predictors are incident type, employee-count category, and incident year.
-
-The code below embeds 61 finance-and-insurance records with positive reported losses. Keeping USD records with known size and year, and excluding a security-budget amount and an unrelated fine, leaves 26 incidents. Public reports are not a random sample, and missing losses are not zero.
-
-The embedded data are adapted from VCDB under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No customer or employee identifiers are included. The code contains the data and preparation steps needed to reproduce the baseline.
-
 ```{r}
-#| label: data-check
+#| label: setup
 #| include: false
-# Source: vz-risk/VCDB, commit f6f98c00f66ab35f5b49977a5852ce94a5bb31d1.
-# All 61 finance-and-insurance records with a positive overall loss.
-# These are source fields, not simulated data. Adapted data: CC BY-SA 4.0.
-loss_snapshot <- read.csv(text = 'incident_id,year,employee_count,loss_amount,currency,hacking,malware,misuse,social,physical,error
-0225B675-ECA9-4052-A1AB-0C65F7E2882D,2016,Over 100000,150000,USD,0,0,0,0,1,0
-0E3A7E6B-5650-487F-BF8A-0FA590A87ED9,2012,Unknown,900000,,1,1,0,1,0,0
-0ff48230-073b-11ec-bbb9-7de9addd16c3,2020,Small,1300000,EUR,1,0,0,0,0,0
-138A8E69-1162-4393-B924-BD5E22164F17,2007,10001 to 25000,980000,GBP,0,0,0,0,1,0
-1AD85AB2-E09D-4170-9B2C-9CF36A6A84DA,2013,Over 100000,1300000,GBP,0,0,0,1,1,0
-1C06FF20-8E09-413C-8173-2785FA41E0E0,2011,Unknown,32363,USD,0,0,0,0,1,0
-1EA619DF-3CD1-449A-8F42-2AF824719A13,2010,Unknown,1000000,,1,0,0,0,0,0
-2B6947F8-AFFA-41D2-9140-CC67CCC2FC9A,2010,11 to 100,4300000,USD,0,0,0,0,0,1
-2EBB1ADC-0A84-4E7B-915C-7B794277CCC1,2014,1 to 10,300,USD,0,1,0,1,0,0
-331DF63A-C160-406E-AAFD-B3BB173D6E77,2013,Unknown,8000,USD,0,0,1,0,0,0
-35686FFA-7E43-43EF-AC97-3E0214C2D79F,2016,1001 to 10000,12700000,,1,0,0,0,1,0
-3B8C31B2-FCC0-4F6C-8B82-2411BBC09A1D,2013,10001 to 25000,100000,THB,0,0,0,0,1,0
-3C0F23D8-6996-425D-833B-DAAFFC0A71D4,2013,Large,250000,USD,0,0,0,1,1,0
-3CCF0BF0-EC5D-4F41-B2A2-29EA741FBA4B,2010,11 to 100,3000000,USD,0,0,0,0,1,0
-3E0E7CFE-24D7-4516-8090-3890298EB4A0,2002,1001 to 10000,450000,USD,0,0,1,0,0,0
-452A1A1E-053C-46D6-8387-1227F1002793,2013,Unknown,1085208,USD,1,0,0,0,0,0
-49EBCC80-43B6-46AE-8D66-04CA07AC0064,2007,1001 to 10000,140000000,USD,1,1,0,0,0,0
-4C890F2B-7552-47D8-AE95-0AAA07564A25,2009,25001 to 50000,1700000,,0,0,0,0,0,1
-4DCDEF62-AADE-47B0-90A7-61D5B4759E7F,2016,Unknown,102322,USD,0,0,1,1,0,0
-5342D838-4127-483B-9992-177F170F53D1,2016,1001 to 10000,1000,USD,0,0,1,0,0,1
-5A323F49-4F8B-45AA-A4A9-058A193649F7,2013,101 to 1000,3000,USD,0,0,0,0,1,0
-6442de40-d585-11e7-af4f-6b5d4514198e,2016,Unknown,264000,USD,0,0,0,0,0,1
-65942fe0-aa0c-11e8-b272-396d7fe012b7,2018,10001 to 25000,1471,,0,0,0,0,1,0
-6CB53E4A-7B25-4E90-8F23-81F1849DE456,2012,1001 to 10000,850000,USD,0,0,0,0,0,1
-6DE4D114-AE14-4016-8495-8E432B1FB6D7,2013,Unknown,829600,USD,0,0,1,0,0,0
-7e58cfa0-b34e-11e7-9de8-4bde146bf807,2015,10001 to 25000,430000,USD,0,0,0,0,1,0
-8177D05E-66D1-4487-99E2-4F13E3544091,2016,Unknown,85000,USD,0,0,0,0,1,0
-85CF4254-7AB9-47CD-AE21-CA317AE8DE6D,2013,11 to 100,100000,,0,0,0,0,1,0
-87B7BFD5-CFE0-43A8-8199-99F03792A5BE,2014,1 to 10,50000,,1,0,0,0,0,0
-89C77A19-EBFD-4FEA-B34A-0E9F33E825D2,2012,1001 to 10000,5000000,,1,0,0,0,0,0
-8ACA5990-471E-4092-928E-DB5D16755266,2011,1001 to 10000,2000,USD,0,0,1,0,0,0
-8CDF65B7-940D-4731-8A6F-9F1CDC9FE278,2016,10001 to 25000,500000,USD,0,0,0,0,1,0
-8E1478E5-6407-4694-9EF0-7AEA8C98F0B3,2014,Unknown,580000,,1,0,0,0,0,0
-8F4508A0-EA75-4209-8E46-67D2BF949C2D,2007,1001 to 10000,12000000,USD,1,0,0,0,0,0
-95FBF0F8-537A-4B2B-9614-377CC02FE3FF,2015,10001 to 25000,17300000,,1,0,0,0,0,0
-98251f10-c573-11e7-bdb2-99e5dbe0676c,2016,1001 to 10000,1000000,,0,1,0,0,0,0
-9DB4D353-45BB-43C8-95CD-7EC40748428C,2013,10001 to 25000,270000,THB,0,0,0,0,1,0
-9EFB472D-D1D2-452C-A999-A349CA5B3795,2013,Unknown,1682205,ZAR,1,0,0,1,0,0
-A9CD0944-50E8-4C90-953A-39B116A2CB7A,2015,1001 to 10000,2600000,,1,0,0,0,0,0
-B0BC548B-5E1B-43F9-A0F4-6D395DDFC179,2013,Over 100000,250000,,0,0,0,0,1,0
-B6B11328-10E5-46F1-ABFE-7BD4BD18118A,2013,1001 to 10000,39000000,USD,1,0,0,0,0,0
-BD47CA16-5F24-4192-B1BD-BAAF5F37FF77,2010,Over 100000,185000000,USD,0,0,1,0,0,0
-C48C8B46-10FD-41D1-8578-8FBD5265C1E8,2013,101 to 1000,1200000,USD,0,0,0,0,0,1
-C9C5CDB4-6E80-4ACB-8101-95017D7279C4,2015,101 to 1000,350000,USD,0,0,0,0,1,0
-CA7E518C-90D9-48D4-97F7-3BEA723FF3DE,2013,Over 100000,2400,,0,0,1,0,0,0
-CAFD4358-4762-4027-A8C9-321592CB9D2F,2016,1001 to 10000,2000000,,1,1,0,0,1,0
-CED640CF-3BB0-4F87-969C-9D52FE4E438D,2012,1001 to 10000,30000000,USD,0,0,1,0,0,0
-D01ABE67-31DD-4D31-92FE-995B64AE5E98,2012,Over 100000,985000,USD,0,0,0,0,1,0
-D1259A7C-C7E1-4CB3-9475-E89D353350A6,2013,1001 to 10000,134000,USD,0,0,0,0,0,1
-D67D2CB4-2B0C-4C15-98AE-A3F02B405583,2011,1001 to 10000,55000,,1,0,0,0,0,0
-D8780A8F-79FD-425F-B1AA-E0DDEED5435D,2013,11 to 100,40000,,1,0,0,0,0,0
-E19FD70C-B8BA-4C1F-ADCF-2E6205F8B661,2012,50001 to 100000,738000,USD,1,0,1,0,0,0
-E1B4CBCA-A981-45AC-9D44-E896E22F16CD,2015,1001 to 10000,9000000,USD,1,1,0,0,0,0
-E678CD41-6D98-49AF-AFFF-288115D4C5DF,2013,101 to 1000,9093188,INR,1,0,0,1,0,0
-EA650B9E-D168-4249-A95B-118DCD1A6FE0,2013,1001 to 10000,1800,USD,0,0,0,0,1,0
-F13DCF9E-82EB-428E-BED0-F0B69DE41328,2013,1001 to 10000,40000000,,1,0,0,0,0,0
-F1738847-66E8-4A29-AFB8-E19D0B445B30,2013,10001 to 25000,77777,USD,0,0,1,0,0,0
-F61D6C46-14A7-42B2-8AD4-3808270BF631,2014,Over 100000,250000000,USD,1,1,0,1,0,0
-FE435E44-C696-49B9-85B3-CC86A98EC4D9,2013,Over 100000,12000,USD,0,0,0,1,0,0
-a86fcc60-a625-11e8-b17d-c5c01e287634,2018,101 to 1000,7500,,0,0,0,0,1,0
-e7a45930-eead-11e7-b683-c1703914e4a4,2013,Large,1100000,USD,0,0,0,0,1,0',
-                          stringsAsFactors = FALSE,
-                          na.strings = c("", "Unknown"))
-
-usd <- subset(loss_snapshot, !is.na(currency) & currency == "USD")
-complete <- usd[complete.cases(usd[c("year", "employee_count")]), ]
-excluded_ids <- c(
-  "F61D6C46-14A7-42B2-8AD4-3808270BF631", # Annual security budget.
-  "2B6947F8-AFFA-41D2-9140-CC67CCC2FC9A"  # Fine unrelated to disclosure.
-)
-analysis <- complete[!complete$incident_id %in% excluded_ids, ]
-
-small_codes <- c("1 to 10", "11 to 100", "101 to 1000", "Small")
-analysis$size <- factor(
-  ifelse(analysis$employee_count %in% small_codes,
-         "Up to 1,000", "Over 1,000"),
-  levels = c("Up to 1,000", "Over 1,000")
-)
-analysis$type <- factor(
-  ifelse(analysis$hacking == 1 | analysis$malware == 1,
-         "Hacking or malware",
-         ifelse(analysis$misuse == 1 | analysis$social == 1,
-                "Misuse or social", "Physical or error")),
-  levels = c("Physical or error", "Misuse or social", "Hacking or malware")
-)
-analysis$year_c <- analysis$year - 2013
-analysis$log_loss <- log(analysis$loss_amount)
-
-stopifnot(nrow(loss_snapshot) == 61, ncol(loss_snapshot) == 11,
-          nrow(usd) == 35, nrow(complete) == 28, nrow(analysis) == 26,
-          !anyDuplicated(analysis$incident_id),
-          all(is.finite(analysis$log_loss)))
-
-knitr::kable(data.frame(
-  Check = c("Embedded loss records", "Source fields", "USD records",
-            "Complete USD records", "Final analysis records",
-            "Up to 1,000 employees", "Over 1,000 employees"),
-  Value = c(nrow(loss_snapshot), ncol(loss_snapshot), nrow(usd),
-            nrow(complete), nrow(analysis),
-            sum(analysis$size == "Up to 1,000"),
-            sum(analysis$size == "Over 1,000"))
-), align = c("l", "r"))
+source("scripts/analysis.R")
 ```
 
+## The question and the data
+
+How much can incident type, institution size, and event year tell us about reported losses from cyber incidents at financial institutions? This question matters to risk and cybersecurity teams that need to understand financial exposure. We study reported losses, rather than the chance of an attack. Our goal is to see whether these three recorded features help predict loss. The results cannot tell a bank how much to spend on security or insurance.
+
+We use the VERIS Community Database, a public collection of reported security incidents. Each row is one incident. We fixed the repository version so the data stay the same when someone runs the project again. From finance and insurance records, we found 61 positive loss amounts. Keeping amounts explicitly recorded in USD, with known size and year, leaves 28. We exclude a security budget and a fine unrelated to the described disclosure event. The final sample has 26 incidents from 2002 to 2016.
+
+The response is natural log loss in nominal USD. Size means up to 1,000 employees or over 1,000. We assign hacking or malware first, then misuse or social engineering, then physical incidents or errors. This rule gives every incident one type. Missing losses are not zero. Reported amounts include theft, fines, and settlements, so they do not all measure the same financial outcome. Most financial records lack usable losses, which limits how well this sample represents the sector.
+
+## A baseline with wide uncertainty
+
+We fit an additive linear regression with incident type, size, and year. We center year at 2013. Taking logs reduces the effect of the very wide dollar range, from $300 to $185 million. Each exponentiated coefficient describes a ratio of geometric mean reported losses, holding the other predictors fixed. These ratios are associations, not effects caused by size or incident type.
+
+The model explains about 26% of the sample variation in log loss. The estimated size ratio is 12.0, but its 95% confidence interval runs from 0.28 to 521.52. That range includes 1 and is too wide to support a clear size difference. Only five incidents involve smaller institutions. None of those are misuse or social incidents, and just one involves hacking or malware. The model must therefore make comparisons with little overlap. Its usual confidence intervals also assume independent errors, although some institutions appear repeatedly.
+
 ```{r}
-#| include: false
-baseline <- lm(log_loss ~ type + size + year_c, data = analysis)
+#| label: tbl-baseline
+#| tbl-cap: "Baseline geometric mean loss ratios and model-based 95% confidence intervals. Reference groups are physical/error and up to 1,000 employees."
+display <- baseline_results
+display[-1] <- lapply(display[-1], function(x) formatC(x, digits = 3, format = "g"))
+names(display) <- c("Comparison", "Loss ratio", "95% CI lower", "95% CI upper")
+knitr::kable(display, align = c("l", "r", "r", "r"))
 ```
 
-## Baseline
+## Does the model predict better than a simple average?
 
-Our baseline predicts natural log loss from incident type, institution size, and year. Its R-squared is 0.260. The estimated loss ratio for larger versus smaller institutions is 12.0, with a 95% confidence interval of 0.28 to 521.5. Only five incidents involve smaller institutions, so the comparison is uncertain.
+We compared the regression with an intercept-only model using 100 repeats of five-fold cross-validation. Both models used the same folds. We grouped Wells Fargo name variants together and combined Citibank with Citigroup, leaving 22 institution groups. Each group stayed in one fold within a repeat. This prevents incidents from the same named institution appearing in both training and testing. We calculated root mean squared error on the natural log scale, giving each incident equal weight.
 
-## Project links
+The regression had a mean RMSE of 4.00, compared with 3.66 for the training-mean model. Lower is better. The regression won in only six of the 100 repeats. The split ranges below describe changes across folds, not confidence intervals from 100 independent samples. These results suggest that the three predictors do not improve prediction in this small sample. They do not prove that these features are useless in a larger or better dataset.
 
-- [AI-use record](ai-use.qmd)
-- [GitHub repository](https://github.com/EmilianoSantacruz/stat330-cyber-losses)
+```{r}
+#| label: tbl-validation
+#| tbl-cap: "Repeated grouped five-fold validation on natural log loss. P10 and P90 summarize split variation, not sampling uncertainty."
+display_cv <- cv_summary
+names(display_cv) <- c("Model", "Mean RMSE", "Split P10", "Split P90")
+knitr::kable(display_cv, digits = 2, align = c("l", "r", "r", "r"))
+```
+
+## How much do individual incidents matter?
+
+We used Cook's distance to flag records above 4/26, then refit the model without the flagged records. This is a sensitivity check, not an automatic rule for deleting data. Two records were flagged: a $300 malware loss at APEX Cary Insurance Agency and a $450,000 fine involving Lincoln Financial. We checked both against the pinned VCDB records. Both describe recorded financial consequences, so we kept them in the main analysis.
+
+Removing both changes the size ratio from 12.0 to 1.48 and the hacking-or-malware ratio from 2.67 to 14.28. Their confidence intervals still include 1. Removing APEX alone changes the size ratio to 1.24. This record is the only small-institution hacking case, so it carries unusual weight. The comparison shows why a large coefficient here is a weak basis for a practical decision. Valid small losses can matter as much as very large ones.
+
+```{r}
+#| label: fig-sensitivity
+#| fig-width: 8
+#| fig-height: 4.7
+#| fig-dpi: 150
+#| fig-cap: "Coefficient ratios with and without the two flagged incidents. Lines show model-based 95% confidence intervals. The horizontal axis uses a logarithmic scale; 1 means no estimated difference."
+#| fig-alt: "All four coefficient intervals include 1. Removing two flagged incidents lowers the size ratio from about 12 to 1.48 and raises the hacking ratio from 2.67 to 14.28."
+par(mar = c(4.5, 12.5, 1, 1))
+plot(NA, xlim = c(.002, 1500), ylim = c(.5, 4.5), log = "x", yaxt = "n", xaxt = "n",
+     xlab = "Geometric mean loss ratio (logarithmic scale)", ylab = "", bty = "n")
+abline(v = 1, col = "#727272", lty = 2)
+axis(1, at = c(.01, .1, 1, 10, 100, 1000), labels = c("0.01", "0.1", "1", "10", "100", "1,000"))
+axis(2, at = 4:1, labels = c("Misuse/social", "Hacking/malware", "Over 1,000 employees", "One year later"), las = 1, tick = FALSE, cex.axis = .85)
+for (i in 1:2) {
+  d <- sensitivity[sensitivity$Fit == unique(sensitivity$Fit)[i], ]
+  y <- (4:1) + c(.10, -.10)[i]
+  color <- c("#17618f", "#b75218")[i]
+  segments(d$Lower, y, d$Upper, y, col = color, lwd = 2)
+  points(d$Ratio, y, col = color, pch = c(16, 17)[i], cex = 1.1)
+}
+legend("bottomright", legend = unique(sensitivity$Fit), col = c("#17618f", "#b75218"), pch = c(16,17), bty = "n", cex = .8)
+```
+
+## Explore the model and its uncertainty
+
+The influence results made a single prediction seem too easy to overread. Our AI-supported extension lets readers choose type, size, and year and see the fitted log loss with its 95% confidence interval. It also shows the number of incidents in that type-size group. It hides estimates for the empty group and warns when a year falls outside that group's observed years. The feature communicates the same regression rather than adding another model.
+
+For a larger institution with a hacking or malware incident in 2013, predicted log loss is 14.348, with an interval from 11.292 to 17.404. The wide interval matters more than the single estimate. Exponentiated values are geometric mean losses, not arithmetic mean losses or individual forecasts. We checked all 90 grid rows against a separate matrix calculation and tested the display against saved R results. Details and the AI prompts are in the AI-use record.
+
+```{r}
+#| label: interactive-predictions
+#| echo: false
+#| results: asis
+cat('<div class="prediction-widget" role="group" aria-label="Interactive regression predictions">
+')
+cat('<div class="prediction-controls"><label for="incident-type">Incident type</label><select id="incident-type"><option>Physical or error</option><option>Misuse or social</option><option selected>Hacking or malware</option></select>
+')
+cat('<label for="institution-size">Institution size</label><select id="institution-size"><option>Up to 1,000</option><option selected>Over 1,000</option></select>
+')
+cat('<label for="incident-year">Incident year</label><select id="incident-year">')
+for (y in 2002:2016) cat(sprintf('<option%s>%d</option>', if (y == 2013) ' selected' else '', y))
+cat('</select></div><div id="prediction-result" aria-live="polite"></div><p id="prediction-warning" role="status"></p>
+')
+cat('<svg id="prediction-chart" viewBox="0 0 600 105" role="img"><line x1="45" y1="65" x2="555" y2="65" stroke="#555"/><line id="interval-line" y1="40" y2="40" stroke="#17618f" stroke-width="5"/><circle id="estimate-dot" cy="40" r="7" fill="#b75218"/><text id="axis-min" x="45" y="84" text-anchor="middle"></text><text id="axis-max" x="555" y="84" text-anchor="middle"></text><text x="300" y="102" text-anchor="middle">Natural log loss (axis changes with selection)</text></svg>
+')
+cat('<noscript>This display needs JavaScript. The baseline table and discussion above remain available.</noscript></div>
+')
+cat('<script id="prediction-data" type="application/json">', readLines('results/prediction-grid.json', warn = FALSE), '</script>
+', sep = '')
+cat('<script>', paste(readLines('scripts/prediction-widget.js', warn = FALSE), collapse = '\n'), '</script>
+')
+```
+
+*Interactive display: predictions and 95% confidence intervals from the baseline model. The interval is for the mean log response, not an individual incident.*
+
+[AI-use record and verification](ai-use.qmd)
+
+## What this means
+
+In this sample, type, size, and year give an uncertain description of reported losses and do not beat a simple average in validation. The size and type comparisons depend heavily on individual records. Public reporting, missing amounts, repeated institutions, and different loss definitions limit the answer. Grouping named institutions reduces one validation problem, but cannot remove every link between events. A useful next step is a larger sample with consistent loss definitions and more small institutions.
+
+## Data, code, and references
+
+- [Project repository](https://github.com/EmilianoSantacruz/stat330-cyber-losses). The `data/` folder contains the input snapshot and institution-source mapping. Run `quarto render` from the project folder to rebuild both pages and the analysis.
+- Verizon RISK Team and VERIS contributors. [VCDB, fixed version f6f98c00f66ab35f5b49977a5852ce94a5bb31d1](https://github.com/vz-risk/VCDB/tree/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1). Adapted data: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Public institution names are included for validation; no customer or employee identifiers are included.
+- VERIS Framework: [victim size definitions](https://verisframework.org/victim-demo.html) and [impact fields](https://verisframework.org/impact.html).
+- Excluded budget: JPMorgan Chase, [2014 Annual Report, p. 142](https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/JPMC-AR2014-MDA.pdf). Excluded unrelated fine: HHS, [Cignet case](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/examples/cignet-health/index.html).
+- Influence review: pinned VCDB records for [APEX Cary](https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/2EBB1ADC-0A84-4E7B-915C-7B794277CCC1.json) and [Lincoln Financial](https://github.com/vz-risk/VCDB/blob/f6f98c00f66ab35f5b49977a5852ce94a5bb31d1/data/json/validated/3E0E7CFE-24D7-4516-8090-3890298EB4A0.json).
+- R documentation: [linear models](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html), [influence measures](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/influence.measures.html), and [prediction intervals and confidence intervals](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html).

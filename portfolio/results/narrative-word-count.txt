@@ -1,0 +1,1 @@
+895 words. Count includes only the narrative paragraphs in the six case-study sections. Excludes headings, code, output, tables, captions, link labels, references, and the AI-use page.
