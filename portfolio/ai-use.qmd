@@ -5,7 +5,7 @@ author: "Fernanda Lopez, Emiliano Santacruz, and Aidee Mendez"
 
 ## Starting point
 
-**System:** OpenAI ChatGPT/Codex. **Dates:** November 10 and December 10, 2026.
+**System:** ChatGPT . **Dates:** November 10 and December 8, 2026.
 
 Our baseline used 26 incidents and predicted natural log loss from type, size, and year. Its R-squared was 0.260. The size ratio was 12.0, with a 95% interval of 0.28 to 521.5. Only five records involved smaller institutions. We wanted readers to see this uncertainty rather than focus on one large estimate.
 
@@ -34,4 +34,4 @@ The small sample, repeated institutions, and missing losses limit the model. The
 
 ## Other AI use
 
-ChatGPT/Codex also helped with the data checks, analysis code, draft text, grammar, and website preparation.
+ChatGPT helped with the data checks, analysis code, and grammar.
