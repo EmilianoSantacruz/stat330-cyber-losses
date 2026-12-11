@@ -4,14 +4,14 @@
     "href": "ai-use.html",
     "title": "AI Use and Verification",
     "section": "",
-    "text": "System: OpenAI ChatGPT/Codex. Dates: November 10 and December 10, 2026.\nOur baseline used 26 incidents and predicted natural log loss from type, size, and year. Its R-squared was 0.260. The size ratio was 12.0, with a 95% interval of 0.28 to 521.5. Only five records involved smaller institutions. We wanted readers to see this uncertainty rather than focus on one large estimate."
+    "text": "System: ChatGPT . Dates: November 10 and December 8, 2026.\nOur baseline used 26 incidents and predicted natural log loss from type, size, and year. Its R-squared was 0.260. The size ratio was 12.0, with a 95% interval of 0.28 to 521.5. Only five records involved smaller institutions. We wanted readers to see this uncertainty rather than focus on one large estimate."
   },
   {
     "objectID": "ai-use.html#starting-point",
     "href": "ai-use.html#starting-point",
     "title": "AI Use and Verification",
     "section": "",
-    "text": "System: OpenAI ChatGPT/Codex. Dates: November 10 and December 10, 2026.\nOur baseline used 26 incidents and predicted natural log loss from type, size, and year. Its R-squared was 0.260. The size ratio was 12.0, with a 95% interval of 0.28 to 521.5. Only five records involved smaller institutions. We wanted readers to see this uncertainty rather than focus on one large estimate."
+    "text": "System: ChatGPT . Dates: November 10 and December 8, 2026.\nOur baseline used 26 incidents and predicted natural log loss from type, size, and year. Its R-squared was 0.260. The size ratio was 12.0, with a 95% interval of 0.28 to 521.5. Only five records involved smaller institutions. We wanted readers to see this uncertainty rather than focus on one large estimate."
   },
   {
     "objectID": "ai-use.html#substantive-prompts",
@@ -46,7 +46,7 @@
     "href": "ai-use.html#other-ai-use",
     "title": "AI Use and Verification",
     "section": "Other AI use",
-    "text": "Other AI use\nChatGPT/Codex also helped with the data checks, analysis code, draft text, grammar, and website preparation."
+    "text": "Other AI use\nChatGPT helped with the data checks, analysis code, and grammar."
   },
   {
     "objectID": "index.html",
