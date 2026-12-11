@@ -11,8 +11,6 @@ Our baseline used 26 incidents and predicted natural log loss from type, size, a
 
 ## Substantive prompts
 
-The customized extension-selection prompt from our checkpoint was:
-
 > I am creating a regression case study in R and Quarto. My question is: To what extent do incident type, institution size, and event year help predict reported economic losses from cyber incidents at financial institutions? The response is natural log of positive reported monetary loss in nominal USD. Predictors are incident type (physical or error, misuse or social, hacking or malware), institution size (up to 1,000 or over 1,000 employees), and incident year centered at 2013. The course-based core model is lm(log_loss ~ type + size + year_c). We have 26 incidents from 2002 to 2016. The baseline R-squared is 0.260. The estimated geometric mean loss ratio for larger versus smaller institutions is 12.0, with a 95% confidence interval from 0.28 to 521.5. Only five records involve smaller institutions, and none of those have misuse or social incidents. Suggest three feasible beyond-course extensions that strengthen this same regression question. For each, explain how it helps, how its result would enter the case study, the implementation steps, and two independent checks. Keep repeated cross-validation and influence sensitivity as the two separate course-method elements. Do not choose for me.
 
 ## Decisions
@@ -20,21 +18,20 @@ The customized extension-selection prompt from our checkpoint was:
 - **Accepted:** An interactive prediction display using the same regression. It shows the fitted value, its 95% confidence interval, and the number of incidents in the selected type-size group.
 - **Changed:** We use natural log loss as the main scale. Dollar values are labeled geometric mean losses. We hide the empty type-size group's estimate and warn about years outside the observed group range.
 - **Not selected:** A random forest comparator. Our sample is too small to make that a useful extra step here.
-- **Kept separate:** Grouped cross-validation and influence sensitivity are the two course-method elements. The display adds a way to explore their uncertainty; it does not replace either analysis.
 
-The working display and its interpretation appear in the case study under “Explore the model and its uncertainty.” The default example shows predicted log loss of 14.348, with an interval from 11.292 to 17.404.
+The display and its interpretation appear in the case study under “Explore the model and its uncertainty.”
 
 ## Independent verification
 
-1. **Separate matrix calculation:** We rebuilt the least-squares coefficients from the design matrix and response using the normal equations. We computed residual variance, standard errors, and t intervals with 21 residual degrees of freedom. This calculation does not call `predict`, `coef`, `vcov`, or `confint`. Across all 90 grid rows, the largest absolute difference from R's `predict.lm` output was less than 2 × 10^-14. This checks the numerical predictions and both interval endpoints. Code and results are in `scripts/analysis.R` and `results/verification.json`.
-2. **Display comparison and boundary checks:** We ran the display's actual JavaScript against the saved R grid. All 75 supported rows kept the correct fit and both endpoints; exponentiating and taking logs returned the original values within 10^-12. All 15 rows for the empty group were suppressed. The test is in `scripts/verify-widget.cjs`, with results in `results/widget-verification.json`. We also checked the live controls for a supported group, the empty group, and a year outside a group's observed range.
+1. **Separate calculation:** We calculated the regression coefficients and confidence intervals directly from the data matrix, without using R's prediction function. All 90 rows agreed with `predict.lm` within 2 × 10^-14. The code is in `scripts/analysis.R`; results are in `results/verification.json`.
+2. **Display check:** We compared the actual JavaScript display with saved R predictions. All 75 supported rows matched, including both interval endpoints. All 15 rows for the empty group were hidden. We also checked the live controls and year warnings. The test is in `scripts/verify-widget.cjs`; results are in `results/widget-verification.json`.
 
-We checked the [official R prediction documentation](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html): `interval = "confidence"` gives uncertainty about the mean response on the fitted log scale. It is not an interval for a new incident. A second AI response was not used as verification.
+The [official R documentation](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html) confirms that these confidence intervals describe the mean log response, not a new incident.
 
 ## Remaining limitation
 
-Correct calculations do not make the model reliable for every institution. The sample is small and selected, some institutions repeat, and the usual regression intervals assume independent errors. The display cannot fix missing losses or different loss definitions.
+The small sample, repeated institutions, and missing losses limit the model. The display cannot fix these problems, and the usual intervals assume independent errors.
 
 ## Other AI use
 
-ChatGPT/Codex helped find and check the public data, write and revise the analysis code and text, build the interactive display, and prepare and publish the website and ZIP. The source checks, repeated validation, sensitivity fits, and verification tests were executed, rather than accepted from an AI answer alone.
+ChatGPT/Codex also helped with the data checks, analysis code, draft text, grammar, and website preparation.
